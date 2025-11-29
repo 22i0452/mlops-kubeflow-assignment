@@ -1,0 +1,14 @@
+name: Evaluate Model
+description: Save evaluation metrics
+inputs:
+  - {name: model_path, type: String}
+  - {name: test_path, type: String}
+outputs:
+  - {name: metrics_path, type: String}
+implementation:
+  container:
+    image: python:3.9
+    command: ["python3", "-c"]
+    args:
+      - |
+        print("eval placeholder")

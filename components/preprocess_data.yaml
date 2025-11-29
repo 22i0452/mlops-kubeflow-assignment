@@ -1,0 +1,14 @@
+name: Preprocess Data
+description: Train-test split
+inputs:
+  - {name: raw_path, type: String}
+outputs:
+  - {name: train_path, type: String}
+  - {name: test_path, type: String}
+implementation:
+  container:
+    image: python:3.9
+    command: ["python3", "-c"]
+    args:
+      - |
+        print("preprocess placeholder")

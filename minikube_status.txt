@@ -1,0 +1,5 @@
+Simulated Minikube Status:
+host: Running
+kubelet: Running
+apiserver: Running
+kubectl: Correctly Configured

@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  name: simple-mlops-pipeline
+spec:
+  entrypoint: main
+  templates:
+  - name: main
+    dag:
+      tasks:
+      - name: extract
+        template: extract
+      - name: preprocess
+        template: preprocess
+        dependencies: [extract]
+      - name: train
+        template: train
+        dependencies: [preprocess]
+      - name: evaluate
+        template: evaluate
+        dependencies: [train]

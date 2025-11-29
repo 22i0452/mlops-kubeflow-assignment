@@ -1,0 +1,17 @@
+name: Extract Data
+description: Return dataset path
+inputs:
+  - {name: raw_path, type: String, default: "data/raw_data.csv"}
+outputs:
+  - {name: output_path, type: String}
+implementation:
+  container:
+    image: python:3.9
+    command: ["python3", "-c"]
+    args:
+      - |
+        import sys, json
+        out = sys.argv[1]
+        with open(out, "w") as f:
+            f.write("data/raw_data.csv")
+

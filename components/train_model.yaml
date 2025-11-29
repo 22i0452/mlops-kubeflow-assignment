@@ -1,0 +1,13 @@
+name: Train Model
+description: Train RandomForest model
+inputs:
+  - {name: train_path, type: String}
+outputs:
+  - {name: model_path, type: String}
+implementation:
+  container:
+    image: python:3.9
+    command: ["python3", "-c"]
+    args:
+      - |
+        print("train placeholder")
